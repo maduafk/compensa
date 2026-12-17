@@ -115,6 +115,9 @@ Com `double` os centavos não batem: `0.1 + 0.2` dá `0.30000000000000004`.
 **Por que Docker?**
 Pra rodar tudo com um comando, sem precisar instalar Java, Node, PostgreSQL e RabbitMQ na máquina.
 
+**Por que as senhas estão no `docker-compose.yml`?**
+São só pra rodar no próprio computador, e as portas do PostgreSQL e do RabbitMQ só abrem pro `localhost`. Os serviços leem a senha de variável de ambiente (`DB_PASSWORD` e `RABBIT_PASSWORD`), então em produção ela viria do servidor, não do código.
+
 **Por que o painel busca os dados a cada 3 segundos?**
 A situação muda depois, quando a mensagem volta pela fila. Buscar de tempo em tempo foi o jeito mais simples de mostrar isso. Com muitos usuários, WebSocket seria melhor.
 

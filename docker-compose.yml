@@ -13,7 +13,8 @@ services:
       POSTGRES_PASSWORD: compensa
     ports:
       # 5433 pra não brigar com o postgres instalado na maquina
-      - "5433:5432"
+      # 127.0.0.1 pra só abrir no próprio computador, não pra rede
+      - "127.0.0.1:5433:5432"
     volumes:
       - ./docker/bancos.sql:/docker-entrypoint-initdb.d/bancos.sql:ro
       - dados-postgres:/var/lib/postgresql/data
@@ -28,8 +29,8 @@ services:
       RABBITMQ_DEFAULT_USER: compensa
       RABBITMQ_DEFAULT_PASS: compensa
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
       interval: 10s
