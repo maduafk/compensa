@@ -1,0 +1,69 @@
+.fechamento {
+  padding: 20px;
+  margin-bottom: 36px;
+  border-radius: 6px;
+  background: var(--fundo-destaque);
+}
+
+.fechamento p {
+  margin: 0 0 14px;
+}
+
+.fechamento .erro {
+  margin: 14px 0 0;
+}
+
+.resumo {
+  margin: 0 0 20px;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin-bottom: 18px;
+}
+
+.valor {
+  font-weight: 600;
+}
+
+/* o meio do trilho é o zero: paga vai pra esquerda, recebe vai pra direita */
+.trilho {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 14px;
+  background: linear-gradient(var(--texto-suave), var(--texto-suave)) center / 1px 100% no-repeat;
+}
+
+.barra {
+  position: absolute;
+  top: 2px;
+  right: 50%;
+  height: 10px;
+  background: var(--laranja);
+  transition: width 0.3s;
+}
+
+.barra.recebe {
+  right: auto;
+  left: 50%;
+  background: var(--amarelo);
+}
+
+.quando {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra {
+    transition: none;
+  }
+}

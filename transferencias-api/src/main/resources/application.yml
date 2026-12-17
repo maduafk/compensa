@@ -1,0 +1,42 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: transferencias-api
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/transferencias
+    username: ${DB_USER:compensa}
+    password: ${DB_PASSWORD:compensa}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    username: ${RABBIT_USER:compensa}
+    password: ${RABBIT_PASSWORD:compensa}
+    # o rabbit confirma que recebeu a mensagem antes de eu marcar como enviada
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        # depois de 3 tentativas a mensagem vai pra dlq
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+
+compensa:
+  saida:
+    intervalo: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,48 @@
+<h2>Transferências</h2>
+
+@if (pagina(); as dados) {
+  @if (dados.content.length === 0) {
+    <p class="vazio">Nenhuma transferência ainda. Cadastre a primeira ali em cima.</p>
+  } @else {
+    <div class="rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>Quando</th>
+            <th>De</th>
+            <th>Para</th>
+            <th class="numero">Valor</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (transferencia of dados.content; track transferencia.id) {
+            <tr>
+              <td>{{ transferencia.criadaEm | date: 'dd/MM HH:mm' }}</td>
+              <td>{{ transferencia.origem | nomeCooperativa: cooperativas() }}</td>
+              <td>{{ transferencia.destino | nomeCooperativa: cooperativas() }}</td>
+              <td class="numero">{{ transferencia.valor | currency }}</td>
+              <td>
+                @if (transferencia.status === 'COMPENSADA') {
+                  <span class="compensada">Compensada</span>
+                } @else {
+                  <span class="pendente">Pendente</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (dados.page.totalPages > 1) {
+      <nav aria-label="Páginas">
+        <button type="button" class="secundario" [disabled]="dados.page.number === 0"
+          (click)="mudouPagina.emit(dados.page.number - 1)">Anterior</button>
+        <span>{{ dados.page.number + 1 }} de {{ dados.page.totalPages }}</span>
+        <button type="button" class="secundario" [disabled]="dados.page.number + 1 >= dados.page.totalPages"
+          (click)="mudouPagina.emit(dados.page.number + 1)">Próxima</button>
+      </nav>
+    }
+  }
+}

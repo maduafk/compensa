@@ -1,0 +1,30 @@
+<header class="topo">
+  <h1>Compensa</h1>
+  <p>Compensação de transferências entre cooperativas</p>
+</header>
+
+@if (transferenciasFora()) {
+  <p class="aviso" role="status">O serviço de transferências está fora do ar. Tentando de novo...</p>
+} @else if (compensacaoFora()) {
+  <p class="aviso" role="status">
+    A compensação está fora do ar. Dá pra cadastrar normalmente, as transferências esperam na fila até ela voltar.
+  </p>
+}
+
+<main>
+  <section class="operacao">
+    <app-nova-transferencia [cooperativas]="cooperativas()" (criada)="mudarPagina(0)" />
+    <app-lista-transferencias
+      [pagina]="transferencias()"
+      [cooperativas]="cooperativas()"
+      (mudouPagina)="mudarPagina($event)" />
+  </section>
+
+  <app-saldos-ciclo
+    [ciclo]="ciclo()"
+    [cooperativas]="cooperativas()"
+    [emAberto]="emAberto()"
+    [bloqueado]="fechando() || compensacaoFora()"
+    [erro]="erroAoFechar()"
+    (fechar)="fecharCiclo()" />
+</main>

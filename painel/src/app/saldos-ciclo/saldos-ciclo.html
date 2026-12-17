@@ -1,0 +1,49 @@
+<section class="fechamento">
+  <p>
+    <strong>{{ emAberto() }}</strong>
+    {{ emAberto() === 1 ? 'transferência esperando' : 'transferências esperando' }} compensação
+  </p>
+  <button type="button" [disabled]="emAberto() === 0 || bloqueado()" (click)="fechar.emit()">Fechar ciclo</button>
+  @if (erro()) {
+    <p class="erro" role="alert">{{ erro() }}</p>
+  }
+</section>
+
+<section>
+  <h2>Último ciclo</h2>
+
+  @if (ciclo(); as fechado) {
+    <p class="resumo">
+      @if (teveDesconto()) {
+        Em vez de mover {{ fechado.totalBruto | currency }}, as cooperativas acertam só
+        <strong>{{ totalLiquido() | currency }}</strong>.
+      } @else {
+        As cooperativas acertam <strong>{{ totalLiquido() | currency }}</strong>. Nesse ciclo não
+        tinha nada pra descontar entre elas.
+      }
+    </p>
+
+    <ul>
+      @for (saldo of fechado.saldos; track saldo.cooperativa) {
+        <li>
+          <span>{{ saldo.cooperativa | nomeCooperativa: cooperativas() }}</span>
+          <span class="valor">
+            @if (saldo.liquido > 0) {
+              recebe {{ saldo.liquido | currency }}
+            } @else if (saldo.liquido < 0) {
+              paga {{ -saldo.liquido | currency }}
+            } @else {
+              zerada
+            }
+          </span>
+          <div class="trilho" aria-hidden="true">
+            <div class="barra" [class.recebe]="saldo.liquido > 0" [style.width.%]="larguraDaBarra(saldo)"></div>
+          </div>
+        </li>
+      }
+    </ul>
+    <p class="quando">Fechado em {{ fechado.fechadoEm | date: "dd/MM/yyyy 'às' HH:mm" }}</p>
+  } @else {
+    <p class="vazio">Quando você fechar um ciclo, o saldo de cada cooperativa aparece aqui.</p>
+  }
+</section>

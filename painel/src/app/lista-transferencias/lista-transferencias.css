@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  margin-top: 36px;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+}
+
+th {
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.numero {
+  text-align: right;
+}
+
+.pendente {
+  color: var(--texto-suave);
+}
+
+.compensada {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}

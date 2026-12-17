@@ -1,0 +1,38 @@
+<h2>Nova transferência</h2>
+
+<form [formGroup]="form" (ngSubmit)="enviar()">
+  <label>
+    De
+    <select formControlName="origem">
+      <option value="" disabled>Escolha</option>
+      @for (cooperativa of cooperativas(); track cooperativa.codigo) {
+        <option [value]="cooperativa.codigo">{{ cooperativa.nome }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Para
+    <select formControlName="destino">
+      <option value="" disabled>Escolha</option>
+      @for (cooperativa of cooperativas(); track cooperativa.codigo) {
+        <option [value]="cooperativa.codigo">{{ cooperativa.nome }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Valor (R$)
+    <input type="number" formControlName="valor" min="0.01" step="0.01" placeholder="0,00">
+  </label>
+
+  <button type="submit" [disabled]="enviando()">Transferir</button>
+</form>
+
+@if (form.hasError('mesmaCooperativa')) {
+  <p class="erro" role="alert">Escolha duas cooperativas diferentes.</p>
+} @else if (form.touched && form.controls.valor.hasError('min')) {
+  <p class="erro" role="alert">O valor precisa ser maior que zero.</p>
+} @else if (erro()) {
+  <p class="erro" role="alert">{{ erro() }}</p>
+}
